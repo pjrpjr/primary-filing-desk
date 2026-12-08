@@ -1,0 +1,109 @@
+{
+  "source": "Internet Archive Wayback Machine CDX + Live Client Bundle Inspection",
+  "target_host": "figma.com",
+  "probed_path": "https://figma.com/pricing",
+  "total_snapshots_in_full_pack": 37,
+  "oldest_archive_url": "https://web.archive.org/web/20231203143342id_/https://www.figma.com/pricing/",
+  "newest_archive_url": "https://web.archive.org/web/20261202113315id_/https://www.figma.com/pricing/",
+  "price_hike_detected": true,
+  "matched_tier_diffs": [
+    {
+      "match": "named_tier",
+      "tier_name": "pro",
+      "tier": "pro",
+      "raw_tier_old": "Professional",
+      "raw_tier_new": "Professional",
+      "billing_period": "monthly",
+      "old_usd": 12.0,
+      "new_usd": 16.0,
+      "old_price_usd": 12.0,
+      "new_price_usd": 16.0,
+      "pct_change": 33.33,
+      "old_snippet": "lan | Figma Professional | $12 per editor/month | Select plan | Figma Organization | $45 per editor/month |",
+      "new_snippet": "redits/mo | Professional | Monthly Annual | Full seat | $16 /mo | + 3,000 AI credits/mo | Dev seat | $12 /mo | + 500 AI credits"
+    },
+    {
+      "match": "named_tier",
+      "tier_name": "enterprise",
+      "tier": "enterprise",
+      "raw_tier_old": "Enterprise",
+      "raw_tier_new": "Enterprise",
+      "billing_period": "monthly",
+      "old_usd": 75.0,
+      "new_usd": 90.0,
+      "old_price_usd": 75.0,
+      "new_price_usd": 90.0,
+      "pct_change": 20.0,
+      "old_snippet": "lect plan | Enterprise | $75 per editor/month | Select plan | Design | Version history | ? | Figma auto-sa",
+      "new_snippet": "act sales | Enterprise | Billed annually | Full seat | $90 /mo | + 4,250 AI credits/mo | Dev seat | $35 /mo | + 500 AI credits"
+    }
+  ],
+  "sample_snapshot_milestones": [
+    {
+      "timestamp": "20231203143342",
+      "month": "2023-12",
+      "original_url": "https://www.figma.com/pricing/",
+      "archive_url": "https://web.archive.org/web/20231203143342id_/https://www.figma.com/pricing/",
+      "probed_path": "https://figma.com/pricing"
+    },
+    {
+      "timestamp": "20240606081645",
+      "month": "2024-06",
+      "original_url": "https://www.figma.com/pricing/",
+      "archive_url": "https://web.archive.org/web/20240606081645id_/https://www.figma.com/pricing/",
+      "probed_path": "https://figma.com/pricing"
+    },
+    {
+      "timestamp": "20241211222207",
+      "month": "2024-12",
+      "original_url": "https://www.figma.com/pricing/",
+      "archive_url": "https://web.archive.org/web/20241211222207id_/https://www.figma.com/pricing/",
+      "probed_path": "https://figma.com/pricing"
+    },
+    {
+      "timestamp": "20250603133907",
+      "month": "2025-06",
+      "original_url": "https://www.figma.com/pricing/",
+      "archive_url": "https://web.archive.org/web/20250603133907id_/https://www.figma.com/pricing/",
+      "probed_path": "https://figma.com/pricing"
+    },
+    {
+      "timestamp": "20251202165819",
+      "month": "2025-12",
+      "original_url": "https://www.figma.com/pricing/",
+      "archive_url": "https://web.archive.org/web/20251202165819id_/https://www.figma.com/pricing/",
+      "probed_path": "https://figma.com/pricing"
+    },
+    {
+      "timestamp": "20260603094407",
+      "month": "2026-06",
+      "original_url": "https://www.figma.com/pricing/",
+      "archive_url": "https://web.archive.org/web/20260603094407id_/https://www.figma.com/pricing/",
+      "probed_path": "https://figma.com/pricing"
+    },
+    {
+      "timestamp": "20261202113315",
+      "month": "2026-12",
+      "original_url": "https://www.figma.com/pricing/",
+      "archive_url": "https://web.archive.org/web/20261202113315id_/https://www.figma.com/pricing/",
+      "probed_path": "https://figma.com/pricing"
+    }
+  ],
+  "wasm_module_proof": {
+    "source_url": "https://figma.com/_netlify/_next/static/media/rive.ac4ff0e0.wasm",
+    "byte_length": 1454138,
+    "import_count": 53,
+    "export_count": 27,
+    "sample_exports": [
+      "memory",
+      "__wasm_call_ctors",
+      "free",
+      "malloc",
+      "__errno_location",
+      "ma_device__on_notification_unlocked",
+      "ma_malloc_emscripten",
+      "ma_free_emscripten"
+    ]
+  },
+  "note": "Full 37-month CSV/JSON audit, 22-SaaS COGS teardown, and zero-dependency figma_exit_kit.py CLI are included in figma-seat-audit-49.zip."
+}

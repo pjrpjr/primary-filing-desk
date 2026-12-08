@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instant Bundle Unlock Portal — Primary Filing Desk</title>
+<style>
+  :root {
+    --bg: #f6f4ef; --surface: #ffffff; --surface-alt: #f0ede5;
+    --ink: #0f1722; --ink-soft: #3c4858; --muted: #616d7c;
+    --navy: #0c1d30; --brass: #b89336; --green: #0f5c3e; --green-bg: #e7f4ee;
+    --crimson: #a31d1d; --crimson-bg: #fdecec; --border: #dad4c8; --border-strong: #bfb7a7;
+    --serif: 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.5; }
+  .topbar { background: var(--navy); color: #fff; border-bottom: 2px solid var(--brass); }
+  .topbar-inner { max-width: 900px; margin: 0 auto; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-family: var(--serif); font-size: 18px; font-weight: 700; color: #fff; text-decoration: none; letter-spacing: 0.03em; }
+  .back-link { color: #e2cfa0; text-decoration: none; font-size: 13px; }
+  .back-link:hover { text-decoration: underline; }
+  .wrap { max-width: 900px; margin: 32px auto 60px; padding: 0 22px; }
+  .card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 4px; padding: 26px; margin-bottom: 20px; }
+  h1 { margin: 0 0 6px; font-family: var(--serif); font-size: 26px; color: var(--navy); }
+  .lead { margin: 0 0 18px; color: var(--ink-soft); font-size: 14px; }
+  .order-banner {
+    display: none; background: #edf4fb; border: 1px solid #b8d2ec; border-left: 4px solid var(--navy);
+    padding: 10px 14px; border-radius: 3px; font-family: var(--mono); font-size: 12px;
+    color: var(--navy); margin-bottom: 16px;
+  }
+  .status-box {
+    padding: 16px 18px; border-radius: 3px; border: 1px solid var(--border);
+    background: #faf9f5; margin-bottom: 18px;
+  }
+  .status-box.ok { background: var(--green-bg); border-color: #9ed4bc; }
+  .status-box.err { background: var(--crimson-bg); border-color: #eab3b3; color: var(--crimson); }
+  .status-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+  .status-msg { font-size: 13px; color: var(--ink-soft); }
+  .status-box.err .status-msg { color: var(--crimson); }
+  .progress-wrap { height: 8px; background: #e3dfd4; border-radius: 4px; overflow: hidden; margin-top: 10px; display: none; }
+  .progress-bar { height: 100%; width: 0%; background: var(--navy); transition: width 0.25s ease; }
+  .receipt {
+    display: none; margin-top: 14px; padding: 14px; background: #fff;
+    border: 1px solid #b8decb; border-radius: 3px; font-family: var(--mono); font-size: 11.5px;
+    word-break: break-all;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 18px; border-radius: 3px; font-weight: 600; font-size: 13.5px;
+    border: none; cursor: pointer; text-decoration: none;
+  }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #0c4b32; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: #16314f; }
+  .form-row { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 10px; align-items: end; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+  select, input[type="text"] {
+    width: 100%; padding: 10px 11px; border: 1px solid var(--border-strong); border-radius: 3px;
+    font-size: 13px; background: #fff; font-family: var(--mono);
+  }
+  .manifest-preview { margin-top: 14px; font-size: 12.5px; color: var(--ink-soft); }
+  .manifest-preview ul { margin: 6px 0 0; padding-left: 18px; }
+  .help-card {
+    background: #fcfbf7; border: 1px solid var(--border); border-radius: 4px; padding: 18px 22px;
+    font-size: 13.5px; color: var(--ink-soft);
+  }
+  .help-card a { color: #0b4f8c; font-weight: 600; text-decoration: none; }
+  .help-card a:hover { text-decoration: underline; }
+  @media (max-width: 720px) { .form-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./index.html">PRIMARY FILING DESK <span style="font-family:var(--sans);font-size:11px;font-weight:500;color:#d6c18f;letter-spacing:0.06em;margin-left:8px;">PRESCAN ENGINEERING TOOLING</span></a>
+    <a class="back-link" href="./index.html">← Back to Storefront</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h1>Zero-Knowledge Bundle Unlock Portal</h1>
+    <p class="lead">
+      Your encrypted archive is fetched over HTTPS and decrypted locally inside your browser using native WebCrypto <strong>AES-256-GCM</strong>. Your unlock key never leaves your browser, and the decrypted <code>.zip</code> is verified against its public SHA-256 digest before download.
+    </p>
+
+    <div id="orderBanner" class="order-banner"></div>
+
+    <div id="statusBox" class="status-box">
+      <div class="status-title" id="statusTitle">Ready to Unlock</div>
+      <div class="status-msg" id="statusMsg">Enter your SKU and Unlock Key below, or open the direct post-checkout link from your confirmation screen / email.</div>
+      <div class="progress-wrap" id="progWrap"><div class="progress-bar" id="progBar"></div></div>
+      <div id="downloadArea" style="display:none;margin-top:14px;">
+        <a id="manualDownloadBtn" class="btn btn-green" href="#" download>Download Verified ZIP ↓</a>
+      </div>
+      <div id="receiptBox" class="receipt"></div>
+    </div>
+
+    <form id="unlockForm" onsubmit="handleManualSubmit(event)">
+      <div class="form-row">
+        <div>
+          <label for="skuSelect">Dataset SKU</label>
+          <select id="skuSelect">
+            <option value="figma-seat-audit-49">figma-seat-audit-49 ($49)</option>
+            <option value="ieepa-oem-audit-149">ieepa-oem-audit-149 ($149)</option>
+            <option value="cross-asset-recovery-499">cross-asset-recovery-499 ($499)</option>
+            <option value="custom-counsel-brief-1495">custom-counsel-brief-1495 ($1,495)</option>
+          </select>
+        </div>
+        <div>
+          <label for="keyInput">256-Bit Unlock Key (k)</label>
+          <input type="text" id="keyInput" placeholder="Paste URL-safe base64 unlock key..." autocomplete="off" spellcheck="false" required>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-navy" style="height:40px;white-space:nowrap;">Decrypt &amp; Verify</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="manifestPreview" class="manifest-preview"></div>
+  </div>
+
+  <div class="help-card">
+    <strong>Need help, a W-9 / corporate invoice, or direct email delivery?</strong><br>
+    If your organization's browser policy blocks client-side downloads, or if you purchased the <strong>$1,495 Custom Counsel Brief</strong> and are submitting your 25-entity roster, email <a href="mailto:register-anything-pjrpjr@agentmail.to?subject=Primary%20Filing%20Desk%20Delivery%20Support">register-anything-pjrpjr@agentmail.to</a> with your Order ID / Checkout ID for priority fulfillment.
+  </div>
+</main>
+
+<script>
+// PUBLIC MANIFEST ONLY — Contains zero decryption keys.
+const BUNDLE_MANIFEST = {
+  "figma-seat-audit-49": {
+    "sku": "figma-seat-audit-49",
+    "title": "Figma Seat-Tax Audit & Design-System Exit Kit",
+    "price_usd": 49,
+    "plaintext_filename": "figma-seat-audit-49.zip",
+    "plaintext_bytes": 29849,
+    "plaintext_sha256": "ebcd18cddce24f1bf896996f4f7e2199f7fcd158bbab1890f59601fa577ec192",
+    "encrypted_relpath": "./assets/bundles/figma-seat-audit-49.enc",
+    "encrypted_bytes": 29877,
+    "encrypted_sha256": "0843dd52b9a2fb02703788f05225ee0156e3bfa1a432303f2a617615fd8bbe48"
+  },
+  "ieepa-oem-audit-149": {
+    "sku": "ieepa-oem-audit-149",
+    "title": "IEEPA Tariff Refund x OEM Factory BOL Audit Pack",
+    "price_usd": 149,
+    "plaintext_filename": "ieepa-oem-audit-149.zip",
+    "plaintext_bytes": 80648,
+    "plaintext_sha256": "3a784118ccb82f953349176a1ff9fbdf97c286b9507b11d155a9ecb8a8e0b199",
+    "encrypted_relpath": "./assets/bundles/ieepa-oem-audit-149.enc",
+    "encrypted_bytes": 80676,
+    "encrypted_sha256": "c1653627629a0dc1d6f684c55ad5ab8af606a700f672c694a83b111613d3e372"
+  },
+  "cross-asset-recovery-499": {
+    "sku": "cross-asset-recovery-499",
+    "title": "Cross-Asset Institutional Recovery Master Pack",
+    "price_usd": 499,
+    "plaintext_filename": "cross-asset-recovery-499.zip",
+    "plaintext_bytes": 270930,
+    "plaintext_sha256": "5cfd03a214f991e5a8dfdb3d732194ce04ecfa6a419d36cf3b62cd0ebb84c5f9",
+    "encrypted_relpath": "./assets/bundles/cross-asset-recovery-499.enc",
+    "encrypted_bytes": 270958,
+    "encrypted_sha256": "c7373a0f76d92fef887d6e74d26dee8ccecfa841b9a1126426b0f32e79a606b0"
+  },
+  "custom-counsel-brief-1495": {
+    "sku": "custom-counsel-brief-1495",
+    "title": "Custom Counsel Brief + 25-Entity Expansion & 30-Day Feed",
+    "price_usd": 1495,
+    "plaintext_filename": "custom-counsel-brief-1495.zip",
+    "plaintext_bytes": 272828,
+    "plaintext_sha256": "5bab628458bfebe839c3201e297ce0ba4c63401f5894eb334b57ab835baf2fc6",
+    "encrypted_relpath": "./assets/bundles/custom-counsel-brief-1495.enc",
+    "encrypted_bytes": 272856,
+    "encrypted_sha256": "5b0b25cff45f9f5f85b2881603ddb2e9707d39d823166e6d8ef247d8b177be2d"
+  }
+};
+
+let activeBlobUrl = null;
+
+function b64urlToUint8Array(b64url) {
+  const cleaned = String(b64url || '').trim().replace(/-/g, '+').replace(/_/g, '/');
+  const pad = '='.repeat((4 - (cleaned.length % 4)) % 4);
+  const binStr = atob(cleaned + pad);
+  const out = new Uint8Array(binStr.length);
+  for (let i = 0; i < binStr.length; i++) out[i] = binStr.charCodeAt(i);
+  return out;
+}
+
+async function sha256Hex(arrayBuffer) {
+  const hashBuf = await window.crypto.subtle.digest('SHA-256', arrayBuffer);
+  return Array.from(new Uint8Array(hashBuf))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function setStatus(kind, title, msg, pct) {
+  const box = document.getElementById('statusBox');
+  box.className = 'status-box' + (kind ? ' ' + kind : '');
+  document.getElementById('statusTitle').textContent = title;
+  document.getElementById('statusMsg').textContent = msg;
+  const pw = document.getElementById('progWrap');
+  const pb = document.getElementById('progBar');
+  if (typeof pct === 'number') {
+    pw.style.display = 'block';
+    pb.style.width = pct + '%';
+  } else {
+    pw.style.display = 'none';
+  }
+}
+
+function renderManifestInfo(sku) {
+  const meta = BUNDLE_MANIFEST[sku];
+  const el = document.getElementById('manifestPreview');
+  if (!meta) { el.innerHTML = ''; return; }
+  el.innerHTML = `<strong>Expected Plaintext Package:</strong> <code>${meta.plaintext_filename}</code> (${(meta.plaintext_bytes / 1024).toFixed(1)} KB) · Expected SHA-256: <code>${meta.plaintext_sha256}</code>`;
+}
+
+async function unlockBundle(sku, keyStr, autoDownload) {
+  const meta = BUNDLE_MANIFEST[sku];
+  document.getElementById('downloadArea').style.display = 'none';
+  document.getElementById('receiptBox').style.display = 'none';
+
+  if (!meta) {
+    setStatus('err', 'Unknown SKU', `SKU "${sku}" was not found in the public bundle manifest.`);
+    return;
+  }
+  renderManifestInfo(sku);
+
+  if (!window.crypto || !window.crypto.subtle) {
+    setStatus('err', 'HTTPS Required for WebCrypto', 'Browser WebCrypto (window.crypto.subtle) requires HTTPS or localhost. Please open this page over https://pjrpjr.github.io/primary-filing-desk/deliver.html.');
+    return;
+  }
+
+  let rawKey;
+  try {
+    rawKey = b64urlToUint8Array(keyStr);
+    if (rawKey.length !== 32) {
+      throw new Error(`Expected 32-byte AES-256 key, got ${rawKey.length} bytes.`);
+    }
+  } catch (err) {
+    setStatus('err', 'Invalid Unlock Key Format', 'Could not decode unlock key: ' + err.message);
+    return;
+  }
+
+  try {
+    setStatus('', 'Step 1/3 — Fetching Encrypted Archive…', `Downloading ${meta.encrypted_relpath} (${(meta.encrypted_bytes / 1024).toFixed(1)} KB)…`, 25);
+    const resp = await fetch(meta.encrypted_relpath, { cache: 'no-store' });
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status} while fetching ${meta.encrypted_relpath}`);
+    }
+    const encBuf = await resp.arrayBuffer();
+    const bytes = new Uint8Array(encBuf);
+    if (bytes.length < 29) {
+      throw new Error('Encrypted archive appears truncated.');
+    }
+
+    setStatus('', 'Step 2/3 — Decrypting Locally (AES-256-GCM)…', 'Running native browser WebCrypto decryption…', 65);
+    const iv = bytes.slice(0, 12);
+    const ctWithTag = bytes.slice(12);
+    const cryptoKey = await window.crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt']);
+
+    let ptBuf;
+    try {
+      ptBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, cryptoKey, ctWithTag);
+    } catch (_) {
+      throw new Error('AES-GCM authentication failed. Double-check that the Unlock Key matches the selected SKU.');
+    }
+
+    setStatus('', 'Step 3/3 — Verifying SHA-256 Integrity…', 'Checking decrypted archive digest against public manifest…', 90);
+    const actualSha = await sha256Hex(ptBuf);
+    if (actualSha !== meta.plaintext_sha256) {
+      throw new Error(`SHA-256 mismatch! Expected ${meta.plaintext_sha256}, computed ${actualSha}`);
+    }
+
+    if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+    const blob = new Blob([ptBuf], { type: 'application/zip' });
+    activeBlobUrl = URL.createObjectURL(blob);
+
+    const dlBtn = document.getElementById('manualDownloadBtn');
+    dlBtn.href = activeBlobUrl;
+    dlBtn.download = meta.plaintext_filename;
+    dlBtn.textContent = `Download ${meta.plaintext_filename} (${(ptBuf.byteLength / 1024).toFixed(1)} KB) ↓`;
+    document.getElementById('downloadArea').style.display = 'block';
+
+    const receipt = document.getElementById('receiptBox');
+    receipt.style.display = 'block';
+    receipt.innerHTML =
+      `<strong>CRYPTOGRAPHIC VERIFICATION RECEIPT — PASS</strong><br>` +
+      `Archive  : ${meta.plaintext_filename} (${ptBuf.byteLength.toLocaleString('en-US')} bytes)<br>` +
+      `Expected : ${meta.plaintext_sha256}<br>` +
+      `Computed : ${actualSha} (EXACT MATCH)`;
+
+    setStatus('ok', `Unlocked & Verified: ${meta.title}`, 'Decryption and SHA-256 verification succeeded locally in your browser. Your download should begin automatically.', 100);
+
+    if (autoDownload) {
+      dlBtn.click();
+    }
+  } catch (err) {
+    const hint = window.location.protocol === 'file:'
+      ? ' (Note: browsers block fetch() over file:// — serve over HTTPS or localhost.)'
+      : '';
+    setStatus('err', 'Unlock Failed', (err.message || String(err)) + hint);
+  }
+}
+
+function handleManualSubmit(e) {
+  e.preventDefault();
+  const sku = document.getElementById('skuSelect').value;
+  const k = document.getElementById('keyInput').value.trim();
+  unlockBundle(sku, k, true);
+}
+
+document.getElementById('skuSelect').addEventListener('change', e => renderManifestInfo(e.target.value));
+
+(function initFromQuery() {
+  const params = new URLSearchParams(window.location.search);
+  const sku = (params.get('sku') || '').trim();
+  const k = (params.get('k') || '').trim();
+  const orderId = params.get('order_id') || params.get('checkout_id') || params.get('request_id') || '';
+  const checkoutId = params.get('checkout_id') || '';
+
+  if (orderId || checkoutId) {
+    const parts = [];
+    if (params.get('order_id')) parts.push('Order ID: ' + params.get('order_id'));
+    if (checkoutId) parts.push('Checkout ID: ' + checkoutId);
+    if (params.get('product_id')) parts.push('Product ID: ' + params.get('product_id'));
+    const banner = document.getElementById('orderBanner');
+    banner.textContent = 'Payment Confirmation Reference · ' + parts.join(' | ');
+    banner.style.display = 'block';
+  }
+
+  if (sku && BUNDLE_MANIFEST[sku]) {
+    document.getElementById('skuSelect').value = sku;
+  }
+  renderManifestInfo(document.getElementById('skuSelect').value);
+
+  const paid = params.get('paid') === '1';
+  if (sku && k) {
+    document.getElementById('keyInput').value = k;
+    unlockBundle(sku, k, true);
+  } else if (paid) {
+    setStatus(
+      'ok',
+      'Payment Confirmed — Dispatching Your 256-Bit Unlock Key',
+      'For paywall security, decryption keys are never embedded in checkout redirects. Your unique AES-256-GCM unlock link is verified against Creem settlement and emailed automatically to your checkout address within minutes. Paste your key below (or click the direct email link) to decrypt locally. Need immediate manual handoff? Email register-anything-pjrpjr@agentmail.to with your Order ID above.'
+    );
+  }
+})();
+</script>
+</body>
+</html>
