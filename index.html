@@ -943,6 +943,50 @@
   </div>
 </section>
 
+<section id="inquiry" style="background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:20px;">
+      <div class="sec-kicker">Direct Institutional Desk · No Card Required</div>
+      <h2>Request a Custom Ticker / State Preview, W-9, or Corporate Invoice</h2>
+      <p>Need to verify coverage on a specific U.S. importer, Asian OEM supplier, ERISA plan sponsor state, EU TED CPV code, or require corporate ACH/invoice billing? Submit below—Prescan Engineering Tooling responds directly to your work email.</p>
+    </div>
+    <form id="inquiryForm" onsubmit="submitInquiry(event)" style="background:var(--surface);border:1px solid var(--border-strong);border-radius:4px;padding:22px;max-width:860px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px;">
+        <div>
+          <label for="inqEmail" style="display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">Work Email *</label>
+          <input id="inqEmail" type="email" required placeholder="partner@firm.com" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px;font-size:13.5px;font-family:var(--sans);">
+        </div>
+        <div>
+          <label for="inqOrg" style="display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">Organization / Firm</label>
+          <input id="inqOrg" type="text" placeholder="Law firm, consultancy, fund, or engineering org" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px;font-size:13.5px;font-family:var(--sans);">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:14px;margin-bottom:14px;">
+        <div>
+          <label for="inqTopic" style="display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">Dataset / Request Type</label>
+          <select id="inqTopic" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px;font-size:13.5px;background:#fff;font-family:var(--sans);">
+            <option value="ieepa_oem_preview">IEEPA $944.1M x 115 OEM BOLs ($149)</option>
+            <option value="pbm_5500_preview">DOL Form 5500 Pure-PBM 334 Plans ($499)</option>
+            <option value="custom_25_entity">Custom 25-Entity Counsel Expansion ($1,495+)</option>
+            <option value="figma_exit_kit">Figma +33.33% Exit CLI &amp; Audit Kit ($49)</option>
+            <option value="eu_ted_or_japan_ma">EU TED IT Tenders / Japan Sub-4x M&amp;A ($499)</option>
+            <option value="w9_corporate_invoice">W-9 / Corporate Invoice / ACH Billing</option>
+          </select>
+        </div>
+        <div>
+          <label for="inqNote" style="display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">Specific Ticker, EIN, State, or Question (Optional)</label>
+          <input id="inqNote" type="text" placeholder="e.g. Check SharkNinja OEM BOLs, Ohio OptumRx plans, or send W-9 for $499 Master Pack" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px;font-size:13.5px;font-family:var(--sans);">
+        </div>
+      </div>
+      <input type="text" id="inqTrap" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <button id="inqBtn" type="submit" class="btn btn-navy">Send Direct Desk Request →</button>
+        <span id="inqStatus" style="font-size:13px;color:var(--ink-soft);"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section id="methodology" style="background:var(--surface);">
   <div class="container">
     <div class="sec-head">
@@ -1045,6 +1089,41 @@ function recalcFigma() {
 }
 
 recalcFigma();
+
+async function submitInquiry(e) {
+  e.preventDefault();
+  const btn = document.getElementById('inqBtn');
+  const st = document.getElementById('inqStatus');
+  const payload = {
+    email: document.getElementById('inqEmail').value.trim(),
+    org: document.getElementById('inqOrg').value.trim(),
+    topic: document.getElementById('inqTopic').value,
+    note: document.getElementById('inqNote').value.trim(),
+    website_url: document.getElementById('inqTrap').value
+  };
+  btn.disabled = true;
+  st.style.color = 'var(--ink-soft)';
+  st.textContent = 'Submitting request...';
+  try {
+    const resp = await fetch('https://desk.fastmesh.dev/api/inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) {
+      throw new Error(data.error || ('HTTP ' + resp.status));
+    }
+    st.style.color = 'var(--green)';
+    st.textContent = data.message + ' (Ref: ' + data.id + ')';
+    document.getElementById('inquiryForm').reset();
+  } catch (err) {
+    st.style.color = 'var(--crimson)';
+    st.textContent = 'Could not submit online (' + (err.message || err) + '). Email register-anything-pjrpjr@agentmail.to directly.';
+  } finally {
+    btn.disabled = false;
+  }
+}
 </script>
 </body>
 </html>
