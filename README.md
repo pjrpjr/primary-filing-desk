@@ -5,7 +5,13 @@
 **Operator / Checkout Merchant:** Prescan Engineering Tooling (via Creem)  
 **Institutional Desk & W-9 / Support:** `register-anything-pjrpjr@agentmail.to`
 
-## Primary-Source Coverage (`$2.000B` Audited Disclosed Flows)
+## December 11, 2026 filing update
+
+[Four-company comparison](./ieepa/) · [Printable PDF](./ieepa/IEEPA-four-filer-review.pdf)
+
+The earlier tariff total combines cash receipts, estimates and accounting benefits. It cannot establish a current amount due. The updated comparison distinguishes later collections from separate amounts accrued for business partners. It includes the source documents and search terms.
+
+## Historical source coverage
 
 - **SEC EDGAR 2026 IEEPA Tariff Refund Disclosures:** `13` public Form 8-K / 10-Q filings totaling **`$944,069,000`** in post-SCOTUS (Feb 2026) IEEPA duty refund disclosures (including Medline `$332.0M` / `$89.0M` customer repayments, SharkNinja `$247.1M` / `$45.2M` factory-partner payable, Rockwell Automation `$108.0M` / `$85.0M` customer repayments, Abercrombie & Fitch `$100.0M`, YETI `$45.6M`, Bob's Discount Furniture `$45.1M`), joined with **115 U.S. CBP ocean Bill of Lading supplier links** (`45,003` shipments across 9 public importers).
 - **2026 DOL Form 5500 Schedule C Pure-PBM Ledger:** `334` standalone pure-PBM employer plans reporting **`$1,056,262,842`** in Schedule C direct compensation across `4,949,075` participants (`332/334` with direct Plan Administrator telephone lines; note that Schedule C figures may include commingled pass-through Rx claim disbursements requiring ERISA §408(b)(2) reconciliation ahead of DOL Final Rule 91 FR 69092).

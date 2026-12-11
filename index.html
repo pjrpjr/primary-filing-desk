@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Primary Filing Desk — Institutional Primary-Source Recovery &amp; Cost Forensics</title>
-<meta name="description" content="Verifiable primary-source datasets from SEC EDGAR IEEPA tariff refund disclosures ($944.1M across 13 filers), 115 US-Asia CBP OEM Bills of Lading, 334 DOL Form 5500 pure-PBM filings ($1.056B), and 37-month Figma Wayback pricing audits.">
+<meta name="description" content="Read SEC filing comparisons on tariff refunds, inspect historical Form 5500 disclosures and compare archived software prices. Free samples include links to the original records.">
 <link rel="canonical" href="https://desk.fastmesh.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Primary Filing Desk · Prescan Engineering Tooling">
 <meta property="og:url" content="https://desk.fastmesh.dev/">
-<meta property="og:title" content="Primary Filing Desk — $2.000B Audited SEC IEEPA Refunds, DOL 5500 Pure-PBM &amp; Figma Pricing Datasets">
-<meta property="og:description" content="13 verified 2026 SEC 8-K/10-Q IEEPA refund disclosures ($944.1M) joined with 115 CBP OEM BOL links + 334 standalone DOL Form 5500 Schedule C pure-PBM filings ($1.056B) + Figma +33.33% Wayback exit CLI. Free verifiable sample CSVs included.">
+<meta property="og:title" content="Primary Filing Desk | Trade research and historical cost data">
+<meta property="og:description" content="Separate tariff cash receipts, reporting-date assets and customer accruals. Read four SEC filings alongside historical cost data and the original source links.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Primary Filing Desk — Audited SEC IEEPA ($944.1M) &amp; DOL 5500 Pure-PBM ($1.056B) Datasets">
+<meta name="twitter:title" content="Primary Filing Desk | Research notes and source files">
 <meta name="twitter:description" content="Primary-source regulatory datasets with clickable sec.gov exhibits, official DOL ACK_IDs, SHA-256 verified ZIPs &amp; free 5-row samples.">
 <script type="application/ld+json">
 {
@@ -26,7 +26,7 @@
     {
       "@type": "Dataset",
       "name": "2026 SEC EDGAR IEEPA Tariff Refund x 115 US-Asia OEM Factory BOL Audit Pack",
-      "description": "13 verified 2026 SEC Form 8-K/10-Q IEEPA tariff refund disclosures totaling $944,069,000 joined with 115 US-Asia supplier ocean Bill of Lading links (45,003 shipments).",
+      "description": "13 historical SEC disclosures and 115 shipping records. The figures include different accounting measures and do not establish an outstanding claim.",
       "url": "https://desk.fastmesh.dev/#sku-ieepa-149",
       "license": "https://desk.fastmesh.dev/#methodology"
     },
@@ -345,11 +345,16 @@
 <section class="hero">
   <div class="container">
     <div class="eyebrow">SEC EDGAR · U.S. CBP BILLS OF LADING · DOL FORM 5500 SCHEDULE C · INTERNET ARCHIVE CDX</div>
-    <h1>Primary-Source Regulatory Filings &amp; Cost Forensics — Audited, Joined &amp; Ready for Counsel.</h1>
+    <h1>Public filings, tariff refunds and operating costs</h1>
     <p class="hero-lead">
-      Every figure below links directly to an official government filing, customs manifest, or timestamped archive.
+      The datasets below are historical snapshots. They combine disclosures with different dates and accounting treatments.
       Operated by <strong>Prescan Engineering Tooling</strong> (Creem Merchant Checkout: <strong>Zero-Box</strong>). Every archive is AES-256-GCM encrypted and SHA-256 verifiable locally in your browser via WebCrypto once your settlement-verified unlock key arrives at your checkout email.
     </p>
+    <div style="max-width:820px;margin:20px 0;padding:16px 19px;border-left:4px solid #97cbbd;background:#f0f8f6;color:#122f42;line-height:1.55">
+      <strong>Filing update · December 11, 2026</strong><br>
+      The earlier $944.1m figure combines cash receipts, estimates and accounting benefits. It cannot establish how much remains unpaid. For example, SharkNinja collected its September receivable in October.
+      <a style="color:#005a4c;text-decoration:underline;font-weight:650" href="./ieepa/">See four reconciliations and the original SEC filings →</a>
+    </div>
     <div class="hero-actions">
       <a class="btn btn-brass" href="#catalog">Browse 4 Institutional Datasets ↓</a>
       <a class="btn btn-ghost" href="#evidence">Inspect Live Primary Evidence</a>
@@ -359,7 +364,7 @@
     <div class="cred-strip">
       <div class="cred-item">
         <div class="cred-val">$2.000B</div>
-        <div class="cred-lbl">Primary-Source Disclosed Flows</div>
+        <div class="cred-lbl">Historical figures on different bases</div>
         <div class="cred-sub">$944.1M SEC IEEPA + $1.056B DOL 5500</div>
       </div>
       <div class="cred-item">
@@ -390,7 +395,7 @@
     </div>
 
     <div class="tab-bar" role="tablist">
-      <button class="tab-btn active" role="tab" aria-selected="true" onclick="openTab('ieepa', this)">1. SEC IEEPA × OEM BOLs ($944.1M)</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="openTab('ieepa', this)">1. Historical SEC and shipping records</button>
       <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab('pbm', this)">2. DOL 5500 Pure PBM ($1.056B)</button>
       <button class="tab-btn" role="tab" aria-selected="false" onclick="openTab('figma', this)">3. Figma Seat-Tax Calculator &amp; Wayback Proof</button>
     </div>
@@ -398,7 +403,7 @@
     <!-- TAB 1: IEEPA x OEM -->
     <div id="tab-ieepa" class="tab-panel active">
       <div class="subhead-row">
-        <h3>Top 6 Public Importers Recognizing Post-SCOTUS (Feb 2026) IEEPA Tariff Refunds</h3>
+        <h3>Six historical tariff disclosures</h3>
         <span class="tag tag-green">Live sec.gov Links Verified</span>
       </div>
       <div class="table-scroll">
@@ -407,9 +412,9 @@
             <tr>
               <th>Ticker</th>
               <th>Filer &amp; Filing</th>
-              <th class="num">Refund Claimed</th>
-              <th class="num">Factory Payable</th>
-              <th class="num">Customer Repay</th>
+              <th class="num">Historical figure</th>
+              <th class="num">Factory accrual</th>
+              <th class="num">Customer estimate</th>
               <th>Factory Clause</th>
               <th class="num">OEM BOL Links</th>
               <th>Primary Source</th>
@@ -861,9 +866,10 @@
         <div>
           <div class="pcard-top">
             <span class="sku-chip">SKU: ieepa-oem-audit-149</span>
-            <span class="tag tag-alert">$944.1M Tariff Recovery</span>
+            <span class="tag tag-alert">Historical figures</span>
           </div>
           <h3>IEEPA Tariff Refund × OEM Factory BOL Audit Pack</h3>
+          <p>Historical shipping records and earlier filings. For the separate cash-receipts study, read the <a href="./ieepa/">December filing update</a>.</p>
           <div class="pcard-price">$149 <span>one-time institutional license</span></div>
           <p class="pcard-persona"><strong>Built for:</strong> International Trade Counsel, Customs Brokers, Asia OEM Manufacturers &amp; Event-Driven Analysts tracking post-SCOTUS (Feb 2026) IEEPA duty clawbacks.</p>
           <ul class="manifest-list">
@@ -879,7 +885,7 @@
             <strong>SHA-256 VERIFIED ZIP (78.8 KB):</strong><br>
             3a784118ccb82f953349176a1ff9fbdf97c286b9507b11d155a9ecb8a8e0b199
           </div>
-          <a class="btn btn-navy" href="https://www.creem.io/product/prod_ozEnfQ33xexauaCCeTclX">Purchase &amp; Unlock Instantly — $149 →</a>
+          <a class="btn btn-navy" href="https://www.creem.io/product/prod_ozEnfQ33xexauaCCeTclX">View the original shipping pack on Creem →</a>
           <div class="delivery-note">Settlement-verified AES-256-GCM key emailed automatically + WebCrypto unlock</div>
         </div>
       </article>
