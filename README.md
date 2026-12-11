@@ -7,19 +7,19 @@
 
 ## December 11, 2026 filing update
 
-[Four-company comparison](./ieepa/) · [Printable PDF](./ieepa/IEEPA-four-filer-review.pdf)
+[18 observations in CSV](./ieepa/ieepa_observations.csv) · [Four-company comparison](./ieepa/) · [Printable PDF](./ieepa/IEEPA-four-filer-review.pdf)
 
 The earlier tariff total combines cash receipts, estimates and accounting benefits. It cannot establish a current amount due. The updated comparison distinguishes later collections from separate amounts accrued for business partners. It includes the source documents and search terms.
 
 ## Historical source coverage
 
-- **SEC EDGAR 2026 IEEPA Tariff Refund Disclosures:** `13` public Form 8-K / 10-Q filings totaling **`$944,069,000`** in post-SCOTUS (Feb 2026) IEEPA duty refund disclosures (including Medline `$332.0M` / `$89.0M` customer repayments, SharkNinja `$247.1M` / `$45.2M` factory-partner payable, Rockwell Automation `$108.0M` / `$85.0M` customer repayments, Abercrombie & Fitch `$100.0M`, YETI `$45.6M`, Bob's Discount Furniture `$45.1M`), joined with **115 U.S. CBP ocean Bill of Lading supplier links** (`45,003` shipments across 9 public importers).
+- **Historical IEEPA coverage.** The shipping pack pairs 13 earlier SEC disclosures with 115 US–Asia shipping links. It combines different accounting measures. Shipping records alone cannot identify a supplier’s current balance or establish a right to payment.
 - **2026 DOL Form 5500 Schedule C Pure-PBM Ledger:** `334` standalone pure-PBM employer plans reporting **`$1,056,262,842`** in Schedule C direct compensation across `4,949,075` participants (`332/334` with direct Plan Administrator telephone lines; note that Schedule C figures may include commingled pass-through Rx claim disbursements requiring ERISA §408(b)(2) reconciliation ahead of DOL Final Rule 91 FR 69092).
 - **Figma `+33.33%` Pro / `+20%` Enterprise Wayback Pricing Audit & Exit CLI:** `37` monthly Wayback Machine snapshots (`2023-12` to `2026-12`), zero-dependency `figma_exit_kit.py` CLI (W3C DTCG JSON, CSS custom properties, Tailwind v4 `@theme`, Penpot SVGs, CFO memo), and `22` SaaS infra/vendor COGS teardowns.
 
 ## Free Verifiable Samples (No Payment Required)
 
-- [`sample/ieepa_oem_sample_5rows.csv`](./sample/ieepa_oem_sample_5rows.csv) — Top 5 SEC EDGAR IEEPA refund filings with clickable `sec.gov` exhibit URLs
+- [`sample/ieepa_oem_sample_5rows.csv`](./sample/ieepa_oem_sample_5rows.csv) — Five historical SEC disclosures with a measure column. The legacy `refund_claimed_usd` field includes different kinds of figures.
 - [`sample/pbm_5500_sample_5rows.csv`](./sample/pbm_5500_sample_5rows.csv) — Top 5 DOL Form 5500 Schedule C pure-PBM records with official EINs & 30-char Ack IDs
 - [`sample/figma_wayback_proof.json`](./sample/figma_wayback_proof.json) — Archived Dec 2023 vs Dec 2026 Wayback Machine pricing proof JSON
 

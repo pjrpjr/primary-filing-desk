@@ -20,7 +20,7 @@
   "@type": "DataCatalog",
   "name": "Primary Filing Desk — Prescan Engineering Tooling",
   "url": "https://desk.fastmesh.dev/",
-  "description": "Primary-source regulatory forensics and cost datasets compiled from 2026 SEC EDGAR IEEPA tariff refund filings ($944.1M), U.S. CBP ocean Bills of Lading (115 OEM links), 2026 DOL Form 5500 Schedule C pure-PBM filings ($1.056B across 334 plans), EU TED IT tenders, and Internet Archive Wayback snapshots.",
+  "description": "Primary-source regulatory forensics and cost datasets compiled from 2026 SEC EDGAR IEEPA tariff disclosures across 13 filers, U.S. CBP ocean Bills of Lading (115 OEM links), 2026 DOL Form 5500 Schedule C pure-PBM filings ($1.056B across 334 plans), EU TED IT tenders, and Internet Archive Wayback snapshots.",
   "creator": { "@type": "Organization", "name": "Prescan Engineering Tooling", "url": "https://desk.fastmesh.dev/" },
   "dataset": [
     {
@@ -322,6 +322,29 @@
     .topbar-inner { padding: 10px 16px; }
     .container { padding: 0 16px; }
   }
+  .pcard, .sample-card, .faq-item, .vbar-box, .calc-card, .footer-inner > div, #inquiryForm > div > div { min-width: 0; overflow-wrap: anywhere; }
+  .pcard-top, .sample-dl, .field-row { flex-wrap: wrap; }
+  .sample-dl { gap: 6px; }
+  .faq-item .ext-link, .sample-card .ext-link { white-space: normal; }
+  .btn, .tab-btn, .field input, #inquiryForm select { max-width: 100%; }
+  .btn, .tab-btn { text-align: center; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .topbar { position: static; }
+    .brand { display: grid; gap: 2px; }
+    nav { gap: 10px 16px; }
+    .hero { padding: 28px 0; }
+    .tab-panel, .pcard, .faq-item, .calc-card, .vbar-box { padding: 14px; }
+    .tab-bar .tab-btn { width: 100%; padding: 11px 9px; text-align: left; }
+    .vbar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .vbar-track { grid-row: 2; grid-column: 1 / -1; }
+    .tier-toggle { grid-template-columns: 1fr; }
+    .field label { flex-wrap: wrap; gap: 4px; }
+    .tab-panel .ext-link { white-space: normal; overflow-wrap: anywhere; }
+    .lock-banner .btn { white-space: normal !important; }
+    #inquiryForm > div[style*="display:grid"] { grid-template-columns: minmax(0, 1fr) !important; }
+    #inquiryForm input, #inquiryForm select { min-width: 0; font-size: 16px !important; }
+    .footer-inner a { overflow-wrap: anywhere; }
+  }
 </style>
 </head>
 <body>
@@ -363,9 +386,9 @@
 
     <div class="cred-strip">
       <div class="cred-item">
-        <div class="cred-val">$2.000B</div>
-        <div class="cred-lbl">Historical figures on different bases</div>
-        <div class="cred-sub">$944.1M SEC IEEPA + $1.056B DOL 5500</div>
+        <div class="cred-val">13 filers</div>
+        <div class="cred-lbl">Historical SEC disclosures</div>
+        <div class="cred-sub">Approvals, cash and earnings effects</div>
       </div>
       <div class="cred-item">
         <div class="cred-val">115 Links</div>
@@ -402,9 +425,10 @@
 
     <!-- TAB 1: IEEPA x OEM -->
     <div id="tab-ieepa" class="tab-panel active">
+      <p class="sub">These releases cover different dates and measures. A dash means no value is shown here. A bill of lading identifies a shipping relationship and cannot establish an amount owed. <a class="ext-link" href="./ieepa/">See the later periodic filings</a>.</p>
       <div class="subhead-row">
         <h3>Six historical tariff disclosures</h3>
-        <span class="tag tag-green">Live sec.gov Links Verified</span>
+        <span class="tag tag-green">Original 8-K exhibits</span>
       </div>
       <div class="table-scroll">
         <table>
@@ -412,10 +436,10 @@
             <tr>
               <th>Ticker</th>
               <th>Filer &amp; Filing</th>
-              <th class="num">Historical figure</th>
+              <th class="num">Reported measure</th>
               <th class="num">Factory accrual</th>
               <th class="num">Customer estimate</th>
-              <th>Factory Clause</th>
+              <th>Factory accrual shown</th>
               <th class="num">OEM BOL Links</th>
               <th>Primary Source</th>
             </tr>
@@ -425,7 +449,7 @@
               <tr>
                 <td class="mono"><strong>MDLN</strong></td>
                 <td><strong>Medline Inc.</strong><div class="sub">8-K · 2026-08-05</div></td>
-                <td class="num"><strong>$332.0M</strong></td>
+                <td class="num"><strong>$332.0M</strong><div class="sub">Cost reduction</div></td>
                 <td class="num">—</td>
                 <td class="num">$89.0M</td>
                 <td><span class="tag tag-muted">NO</span></td>
@@ -436,7 +460,7 @@
               <tr>
                 <td class="mono"><strong>SN</strong></td>
                 <td><strong>SharkNinja, Inc.</strong><div class="sub">8-K · 2026-11-04</div></td>
-                <td class="num"><strong>$247.1M</strong></td>
+                <td class="num"><strong>$247.1M</strong><div class="sub">Accepted claim in 8-K</div></td>
                 <td class="num">$45.2M</td>
                 <td class="num">—</td>
                 <td><span class="tag tag-alert">YES</span></td>
@@ -447,7 +471,7 @@
               <tr>
                 <td class="mono"><strong>ROK</strong></td>
                 <td><strong>ROCKWELL AUTOMATION, INC</strong><div class="sub">8-K · 2026-11-05</div></td>
-                <td class="num"><strong>$108.0M</strong></td>
+                <td class="num"><strong>$108.0M</strong><div class="sub">Cash flow incl. interest</div></td>
                 <td class="num">—</td>
                 <td class="num">$85.0M</td>
                 <td><span class="tag tag-muted">NO</span></td>
@@ -458,7 +482,7 @@
               <tr>
                 <td class="mono"><strong>ANF</strong></td>
                 <td><strong>ABERCROMBIE &amp; FITCH CO /DE/</strong><div class="sub">8-K · 2026-08-26</div></td>
-                <td class="num"><strong>$100.0M</strong></td>
+                <td class="num"><strong>$100.0M</strong><div class="sub">Cost reduction</div></td>
                 <td class="num">—</td>
                 <td class="num">—</td>
                 <td><span class="tag tag-muted">NO</span></td>
@@ -469,7 +493,7 @@
               <tr>
                 <td class="mono"><strong>YETI</strong></td>
                 <td><strong>YETI Holdings, Inc.</strong><div class="sub">8-K · 2026-08-13</div></td>
-                <td class="num"><strong>$45.6M</strong></td>
+                <td class="num"><strong>$45.6M</strong><div class="sub">Net benefit incl. interest</div></td>
                 <td class="num">—</td>
                 <td class="num">—</td>
                 <td><span class="tag tag-muted">NO</span></td>
@@ -480,7 +504,7 @@
               <tr>
                 <td class="mono"><strong>BOBS</strong></td>
                 <td><strong>Bob's Discount Furniture, Inc.</strong><div class="sub">8-K · 2026-08-06</div></td>
-                <td class="num"><strong>$45.1M</strong></td>
+                <td class="num"><strong>$45.1M</strong><div class="sub">Approval incl. interest</div></td>
                 <td class="num">—</td>
                 <td class="num">—</td>
                 <td><span class="tag tag-muted">NO</span></td>
@@ -492,7 +516,7 @@
       </div>
 
       <div class="subhead-row">
-        <h3>Sample Joined US–Asia Independent OEM Bill of Lading Links (Verified CBP Manifests)</h3>
+        <h3>Examples of US–Asia supplier links in shipping records</h3>
         <span class="mono" style="font-size:11.5px;color:var(--muted);">Source: U.S. CBP Ocean Manifests via ImportYeti</span>
       </div>
       <div class="table-scroll">
@@ -795,8 +819,8 @@
     <div class="sample-grid">
       <div class="sample-card">
         <div>
-          <h3>IEEPA × OEM Sample (Top 5 Filers)</h3>
-          <p>Exact <code>sec.gov</code> exhibit links, verbatim refund sentences, factory payables, and customer repayments for MDLN, SN, ROK, ANF, and YETI.</p>
+          <h3>IEEPA × OEM sample (five earlier filings)</h3>
+          <p>Earlier disclosures for MDLN, SN, ROK, ANF and YETI. Use the measure column to interpret each amount. The separate <a class="ext-link" href="./ieepa/ieepa_observations.csv">four-company CSV</a> tracks later receipts.</p>
         </div>
         <a class="sample-dl" href="./sample/ieepa_oem_sample_5rows.csv" download>
           <span>ieepa_oem_sample_5rows.csv</span><span>↓ CSV</span>
@@ -873,7 +897,7 @@
           <div class="pcard-price">$149 <span>one-time institutional license</span></div>
           <p class="pcard-persona"><strong>Built for:</strong> International Trade Counsel, Customs Brokers, Asia OEM Manufacturers &amp; Event-Driven Analysts tracking post-SCOTUS (Feb 2026) IEEPA duty clawbacks.</p>
           <ul class="manifest-list">
-            <li><code>ieepa_sec_filings_2026.csv</code> / <code>.json</code> — All 13 SEC 8-K/10-Q filings (<code>$944,069,000</code>), clickable <code>sec.gov</code> URLs, verbatim sentences, factory payables &amp; customer repayments</li>
+            <li><code>ieepa_sec_filings_2026.csv</code> / <code>.json</code> — All 13 historical SEC 8-K/10-Q disclosures, clickable <code>sec.gov</code> URLs, verbatim sentences, factory payables &amp; customer repayments</li>
             <li><code>oem_factory_bol_links_115.csv</code> / <code>.json</code> — All 115 US–Asia OEM factory BOL rows (<code>45,003</code> shipments) with flattened latest BOL metadata</li>
             <li><code>ieepa_oem_audit.sqlite3</code> — Indexed SQLite DB + joined <code>v_importer_factory_clawback</code> &amp; country exposure views</li>
             <li><code>workbench.html</code> — Offline zero-CDN search/filter/sort HTML workbench + filtered CSV export</li>
@@ -971,7 +995,7 @@
         <div>
           <label for="inqTopic" style="display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">Dataset / Request Type</label>
           <select id="inqTopic" style="width:100%;padding:10px 12px;border:1px solid var(--border-strong);border-radius:3px;font-size:13.5px;background:#fff;font-family:var(--sans);">
-            <option value="ieepa_oem_preview">IEEPA $944.1M x 115 OEM BOLs ($149)</option>
+            <option value="ieepa_oem_preview">IEEPA historical filings × 115 OEM BOLs ($149)</option>
             <option value="pbm_5500_preview">DOL Form 5500 Pure-PBM 334 Plans ($499)</option>
             <option value="custom_25_entity">Custom 25-Entity Counsel Expansion ($1,495+)</option>
             <option value="figma_exit_kit">Figma +33.33% Exit CLI &amp; Audit Kit ($49)</option>
