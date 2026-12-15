@@ -1,0 +1,8 @@
+# Catch email/PDF link-parser trailing punctuation (Proofpoint/Outlook/M365) so real prospects never hit 404
+/ieepa/) /ieepa/ 301
+/ieepa/): /ieepa/ 301
+/ieepa/). /ieepa/ 301
+/ieepa/IEEPA-four-filer-review.pdf) /ieepa/IEEPA-four-filer-review.pdf 301
+/ieepa/IEEPA-four-filer-review.pdf): /ieepa/IEEPA-four-filer-review.pdf 301
+/ieepa/IEEPA-four-filer-review.pdf). /ieepa/IEEPA-four-filer-review.pdf 301
+/ieepa/IEEPA-four-filer- /ieepa/IEEPA-four-filer-review.pdf 301
